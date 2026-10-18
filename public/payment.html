@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ObsidianAuth | Payment</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/payment.css" />
+</head>
+<body data-page="payment">
+  <div class="payment-shell">
+    <header class="payment-header">
+      <a class="payment-brand" href="/index.html">ObsidianAuth</a>
+      <div class="payment-header__actions">
+        <a class="btn btn--ghost" id="payment-back-link" href="/index.html">Back to dashboard</a>
+        <button class="btn btn--ghost" type="button" data-action="logout">Logout</button>
+      </div>
+    </header>
+
+    <main class="payment-layout">
+      <section class="payment-main">
+        <article class="payment-card payment-card--hero">
+          <div class="payment-status" id="payment-status-banner"></div>
+          <div id="payment-checkout-summary"></div>
+        </article>
+
+        <section class="payment-method-grid">
+          <article class="payment-card">
+            <div class="payment-card__header">
+              <div>
+                <span class="payment-card__eyebrow">Scan to pay</span>
+                <h2>QR payment</h2>
+              </div>
+              <span class="badge badge--accent">Manual verification</span>
+            </div>
+            <div class="payment-qr-wrap">
+              <img id="payment-qr-image" class="payment-qr-image" alt="UPI QR code for ObsidianAuth payment" />
+            </div>
+            <p class="payment-helper">Scan the QR, pay the shown amount, then submit the UTR or transaction ID below.</p>
+          </article>
+
+          <article class="payment-card">
+            <div class="payment-card__header">
+              <div>
+                <span class="payment-card__eyebrow">Open your app</span>
+                <h2>UPI payment</h2>
+              </div>
+            </div>
+            <div class="payment-upi-details" id="payment-upi-details"></div>
+            <div class="payment-action-row">
+              <a class="btn btn--secondary" id="payment-upi-button" href="#" target="_self" rel="noopener">PAY USING UPI APP</a>
+              <button class="btn btn--ghost" id="payment-copy-upi" type="button">Copy UPI ID</button>
+            </div>
+            <p class="payment-helper">Use this for GPay, PhonePe, Paytm, or any app that supports `upi://pay` deep links.</p>
+          </article>
+        </section>
+
+        <article class="payment-card">
+          <div class="payment-card__header">
+            <div>
+              <span class="payment-card__eyebrow">Submit proof</span>
+              <h2>Transaction verification</h2>
+            </div>
+          </div>
+          <form class="form-grid" id="payment-proof-form">
+            <label class="field">
+              <span>Paid using</span>
+              <select name="paymentMethod">
+                <option value="upi">UPI App</option>
+                <option value="qr">QR Scan</option>
+              </select>
+            </label>
+            <label class="field field--full">
+              <span>UTR / Transaction ID</span>
+              <input name="transactionReference" type="text" maxlength="40" placeholder="Enter your UTR or transaction ID" required />
+            </label>
+            <div class="field field--full">
+              <button class="btn" type="submit">Submit For Verification</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <aside class="payment-sidebar">
+        <article class="payment-card">
+          <div class="payment-card__header">
+            <div>
+              <span class="payment-card__eyebrow">Current state</span>
+              <h3>Current subscription</h3>
+            </div>
+          </div>
+          <div id="payment-current-subscription"></div>
+        </article>
+
+        <article class="payment-card">
+          <div class="payment-card__header">
+            <div>
+              <span class="payment-card__eyebrow">Payment activity</span>
+              <h3>Recent submissions</h3>
+            </div>
+          </div>
+          <div id="payment-recent-activity"></div>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toast-stack"></div>
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.git
+.gitignore
+
+backend/node_modules
+backend/.env
+backend/.env.*
+backend/*.log
+
+uploads
+*.log
+
+README.md

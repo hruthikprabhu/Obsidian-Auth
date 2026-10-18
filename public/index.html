@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian Auth</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="landing-page" data-page="login">
+  <div class="landing-orbit landing-orbit--one"></div>
+  <div class="landing-orbit landing-orbit--two"></div>
+  <div class="landing-grid"></div>
+
+  <header class="site-header">
+    <a class="site-brand" href="#top">
+      <span class="site-brand__badge">OA</span>
+      <span class="site-brand__name">Obsidian Auth</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#security-features">Security</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#analytics-preview">Analytics</a>
+      <a href="#threat-monitoring">Threat Monitoring</a>
+      <a href="#email-security">Recovery</a>
+    </nav>
+    <div class="site-status">
+      <span class="site-status__dot"></span>
+      <span id="site-status-label">Initializing secure environment</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero" id="top">
+      <div class="landing-hero__content" data-reveal>
+        <span class="eyebrow">Enterprise Identity Security</span>
+        <h1 class="display-title">Enterprise Identity &amp; Access Management Platform</h1>
+        <p class="landing-subheading">Advanced authentication, intelligent access control, real-time monitoring, and secure identity management built for modern organizations and institutions.</p>
+        <p class="display-copy">ObsidianAuth delivers enterprise-grade authentication, observability, account protection, and workflow governance through a unified security experience designed for operational reliability.</p>
+
+        <div class="hero-actions">
+          <a class="btn" href="#sign-in-panel">Get Started</a>
+          <a class="btn btn--ghost" href="#security-features">Learn More</a>
+        </div>
+
+        <div class="security-badges">
+          <span class="security-chip">Zero-Trust Ready</span>
+          <span class="security-chip">JWT Session Security</span>
+          <span class="security-chip">RBAC Enforcement</span>
+          <span class="security-chip">Device OTP Verification</span>
+          <span class="security-chip">Email Recovery</span>
+        </div>
+
+        <div class="hero-metrics">
+          <article class="hero-metric glass-card">
+            <span class="hero-metric__label">Protected identities</span>
+            <strong class="hero-metric__value" data-counter="totalIdentities">0</strong>
+            <span class="hero-metric__helper">Accounts governed by the platform</span>
+          </article>
+          <article class="hero-metric glass-card">
+            <span class="hero-metric__label">Secure sign-ins / 24h</span>
+            <strong class="hero-metric__value" data-counter="successfulLogins24h">0</strong>
+            <span class="hero-metric__helper">Live authentication throughput</span>
+          </article>
+          <article class="hero-metric glass-card">
+            <span class="hero-metric__label">Protected files</span>
+            <strong class="hero-metric__value" data-counter="files">0</strong>
+            <span class="hero-metric__helper">Documents behind permission controls</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="landing-hero__aside" data-reveal>
+        <div class="security-illustration glass-card">
+          <div class="security-illustration__header">
+            <span>Real-Time Protection</span>
+            <span class="status-pill" id="system-health-pill">Monitoring</span>
+          </div>
+          <div class="shield-stack">
+            <div class="shield-stack__ring shield-stack__ring--outer"></div>
+            <div class="shield-stack__ring shield-stack__ring--mid"></div>
+            <div class="shield-stack__core">
+              <span class="shield-stack__icon">Shield</span>
+            </div>
+          </div>
+          <div class="security-telemetry">
+            <div class="telemetry-card">
+              <span class="telemetry-card__label">Threat monitoring</span>
+              <strong id="telemetry-threats">Active</strong>
+            </div>
+            <div class="telemetry-card">
+              <span class="telemetry-card__label">Email security</span>
+              <strong id="telemetry-email">Protected</strong>
+            </div>
+            <div class="telemetry-card">
+              <span class="telemetry-card__label">Database status</span>
+              <strong id="telemetry-database">Connected</strong>
+            </div>
+          </div>
+        </div>
+
+        <section class="auth-panel auth-panel--landing" id="sign-in-panel">
+          <div class="auth-panel__header">
+            <p class="eyebrow">Secure Access</p>
+            <h2 class="auth-panel__title">Sign in</h2>
+            <p class="auth-panel__copy">Access the platform with your registered identity and role.</p>
+          </div>
+          <form class="form-grid" id="login-form">
+            <label class="field field--full">
+              <span>Email or username</span>
+              <input type="text" name="identifier" autocomplete="username" required />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input type="password" name="password" autocomplete="current-password" required />
+            </label>
+            <label class="field">
+              <span>Role</span>
+              <select name="loginType">
+                <option value="user">User</option>
+                <option value="manager">Manager</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <div class="field field--full">
+              <button class="btn" type="submit">Sign in securely</button>
+            </div>
+          </form>
+          <section class="otp-panel" id="otp-panel" hidden>
+            <div class="auth-panel__header auth-panel__header--compact">
+              <p class="eyebrow">OTP verification</p>
+              <h3 class="auth-panel__title">Approve this device</h3>
+              <p class="auth-panel__copy">Enter the 6-digit code sent to your registered email before dashboard access is granted.</p>
+            </div>
+            <div class="otp-panel__meta">
+              <p><strong>Device:</strong> <span id="otp-device-summary">Unknown device</span></p>
+              <p><strong>IP:</strong> <span id="otp-ip-address">Unknown</span></p>
+              <p id="otp-expiry-note">Code expires in 5 minutes.</p>
+            </div>
+            <form class="form-grid" id="otp-form">
+              <label class="field field--full">
+                <span>One-time password</span>
+                <input type="text" name="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required />
+              </label>
+              <div class="field field--full auth-inline-actions">
+                <button class="btn" type="submit">Verify and continue</button>
+                <button class="btn btn--ghost" type="button" id="otp-back-button">Back</button>
+              </div>
+            </form>
+            <button class="btn btn--secondary btn--small" type="button" id="otp-resend-button">Resend OTP</button>
+          </section>
+          <div class="auth-links">
+            <a href="/register.html">Create a user account</a>
+            <a href="/forgot-password.html">Forgot Password?</a>
+          </div>
+          <p class="auth-status" id="landing-security-note">Protected by secure cookies, real IP tracking, trusted-device tokens, and role-aware session controls.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="landing-section" id="security-features" data-reveal>
+      <div class="section-heading">
+        <span class="eyebrow">Trusted Security Features</span>
+        <h2>Built to secure identities, sessions, and administrative operations.</h2>
+        <p>Every core workflow is designed around authentication resilience, reliable routing, strong password recovery, and permission-aware file access.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card glass-card">
+          <h3>Enterprise Authentication</h3>
+          <p>JWT-backed sessions, HTTP-only cookies, explicit role validation, and account state checks keep access predictable and secure.</p>
+        </article>
+        <article class="feature-card glass-card">
+          <h3>Operational Reliability</h3>
+          <p>Dedicated admin, manager, and user pages eliminate SPA instability and keep critical workflows resilient during daily operations.</p>
+        </article>
+        <article class="feature-card glass-card">
+          <h3>Email Recovery Security</h3>
+          <p>Cryptographic reset tokens, expiry enforcement, rate limiting, and professional email delivery protect account recovery paths.</p>
+        </article>
+        <article class="feature-card glass-card">
+          <h3>Protected Content Access</h3>
+          <p>Uploads, downloads, sharing, and deletions are permission-aware, monitored, and guarded against dangerous file types.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="analytics-preview" data-reveal>
+      <div class="section-heading">
+        <span class="eyebrow">Real-Time Analytics Preview</span>
+        <h2>Live platform metrics surface authentication activity and operational load.</h2>
+        <p>The dashboard preview below uses live backend data instead of placeholder cards or empty charts.</p>
+      </div>
+      <div class="analytics-layout">
+        <div class="analytics-chart glass-card">
+          <div class="analytics-chart__header">
+            <div>
+              <h3>Threat signal trend</h3>
+              <p>Failed and blocked authentication attempts captured over the last 7 days.</p>
+            </div>
+            <span class="status-pill" id="analytics-updated">Live</span>
+          </div>
+          <div class="signal-chart" id="threat-signal-chart"></div>
+        </div>
+        <div class="analytics-sidebar">
+          <article class="analytics-stat glass-card">
+            <span class="analytics-stat__label">Pending tasks</span>
+            <strong class="analytics-stat__value" data-counter="pendingTasks">0</strong>
+            <p>Assignments currently awaiting completion.</p>
+          </article>
+          <article class="analytics-stat glass-card">
+            <span class="analytics-stat__label">Completed tasks</span>
+            <strong class="analytics-stat__value" data-counter="completedTasks">0</strong>
+            <p>Task delivery activity tracked across the platform.</p>
+          </article>
+          <article class="analytics-stat glass-card">
+            <span class="analytics-stat__label">Blocked files</span>
+            <strong class="analytics-stat__value" data-counter="blockedFiles">0</strong>
+            <p>Files actively restricted by security policy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="access-control" data-reveal>
+      <div class="section-heading">
+        <span class="eyebrow">Access Control Features</span>
+        <h2>Role-based workflows stay explicit, stable, and easy to govern.</h2>
+        <p>Administrative creation, managerial oversight, and user-facing task execution all flow through dedicated interfaces and validated APIs.</p>
+      </div>
+      <div class="capability-grid">
+        <article class="capability-card glass-card">
+          <h3>Granular Role Routing</h3>
+          <p>Admin, manager, and user experiences route to separate pages with clear responsibility boundaries and no hidden section toggling.</p>
+        </article>
+        <article class="capability-card glass-card">
+          <h3>User Management</h3>
+          <p>Create accounts, assign managers, reassign users, and review access state from a structured administrative workflow.</p>
+        </article>
+        <article class="capability-card glass-card">
+          <h3>Task Governance</h3>
+          <p>Managers assign work, users complete it, and admins monitor progress using real task records rather than mock data.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="pricing" data-reveal>
+      <div class="section-heading">
+        <span class="eyebrow">Plans & Storage</span>
+        <h2>Flexible storage plans for users, managers, admins, and enterprise teams.</h2>
+        <p>Choose free role-based storage, add extra monthly or yearly capacity, or unlock the full enterprise tier with priority access.</p>
+      </div>
+      <div class="pricing-toolbar glass-card">
+        <div class="pricing-toggle" id="landing-billing-toggle">
+          <button class="is-active" type="button" data-billing-cycle="monthly">Monthly</button>
+          <button type="button" data-billing-cycle="yearly">Yearly</button>
+        </div>
+        <p>All prices shown in INR. Enterprise adds 200 GB storage with premium throughput and priority access.</p>
+      </div>
+      <div class="pricing-grid" id="landing-pricing-grid"></div>
+      <div class="pricing-comparison glass-card" id="landing-pricing-comparison"></div>
+    </section>
+
+    <section class="landing-section" id="threat-monitoring" data-reveal>
+      <div class="section-heading">
+        <span class="eyebrow">Threat Monitoring</span>
+        <h2>Real-time signals help surface risk before it becomes disruption.</h2>
+        <p>Authentication failures, blocked access attempts, suspicious uploads, and session activity are all available for monitoring and review.</p>
+      </div>
+      <div class="threat-grid">
+        <article class="threat-card glass-card">
+          <span class="threat-card__label">Blocked attempts / 24h</span>
+          <strong class="threat-card__value" data-counter="blockedAttempts24h">0</strong>
+          <p>Access requests actively prevented by the system.</p>
+        </article>
+        <article class="threat-card glass-card">
+          <span class="threat-card__label">Failed attempts / 7d</span>
+          <strong class="threat-card__value" data-counter="failedAttempts7d">0</strong>
+          <p>Authentication failures contributing to the threat picture.</p>
+        </article>
+        <article class="threat-card glass-card">
+          <span class="threat-card__label">Suspicious uploads</span>
+          <strong class="threat-card__value" data-counter="suspiciousFiles">0</strong>
+          <p>Files identified for extra scrutiny by upload policy.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="email-security" data-reveal>
+      <div class="section-heading">
+        <span class="eyebrow">Password Recovery &amp; Email Security</span>
+        <h2>Recovery flows are treated as security operations, not afterthoughts.</h2>
+        <p>Email-based reset links are protected with token hashing, expiry windows, rate limiting, device context, and one-time invalidation after success.</p>
+      </div>
+      <div class="recovery-layout">
+        <article class="recovery-card glass-card">
+          <h3>Protected Reset Lifecycle</h3>
+          <ol class="recovery-steps">
+            <li>Registered email validation</li>
+            <li>Cryptographic token generation and hashing</li>
+            <li>Secure storage with a 15 minute expiry window</li>
+            <li>Professional reset email with IP and device context</li>
+            <li>One-time token verification before password update</li>
+          </ol>
+        </article>
+        <article class="recovery-card glass-card">
+          <h3>Email Security Signals</h3>
+          <div class="recovery-badges">
+            <span class="security-chip">SMTP Delivery</span>
+            <span class="security-chip">Token Expiration</span>
+            <span class="security-chip">Rate Limited</span>
+            <span class="security-chip">Password Strength Checks</span>
+          </div>
+          <p class="display-copy">The recovery pages use the same glassmorphism visual language as the platform while keeping validation, loading states, and success feedback clear and stable.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="system-statistics" data-reveal>
+      <div class="section-heading">
+        <span class="eyebrow">System Statistics</span>
+        <h2>Key operational counts update from live backend data.</h2>
+        <p>These counters summarize identities, administrative coverage, workload, and protected content inside the running system.</p>
+      </div>
+      <div class="metrics-grid" id="system-statistics-grid">
+        <article class="metric-card metric-card--primary">
+          <span class="metric-card__label">Users</span>
+          <strong class="metric-card__value" data-counter="users">0</strong>
+          <span class="metric-card__helper">Standard user identities</span>
+        </article>
+        <article class="metric-card metric-card--secondary">
+          <span class="metric-card__label">Managers</span>
+          <strong class="metric-card__value" data-counter="managers">0</strong>
+          <span class="metric-card__helper">Managerial oversight accounts</span>
+        </article>
+        <article class="metric-card metric-card--accent">
+          <span class="metric-card__label">Admins</span>
+          <strong class="metric-card__value" data-counter="admins">0</strong>
+          <span class="metric-card__helper">Administrative control accounts</span>
+        </article>
+        <article class="metric-card metric-card--warning">
+          <span class="metric-card__label">Tasks</span>
+          <strong class="metric-card__value" data-counter="tasks">0</strong>
+          <span class="metric-card__helper">Tracked task records</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>ObsidianAuth</strong>
+      <p>Enterprise identity and access management with secure recovery, live monitoring, and role-aware operational control.</p>
+    </div>
+    <div class="site-footer__meta">
+      <span>Secure authentication</span>
+      <span>Role-based access control</span>
+      <span>Real-time monitoring</span>
+      <span class="js-current-year"></span>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toast-stack"></div>
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian Auth | Register</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-page" data-page="register">
+  <div class="auth-shell">
+    <section class="auth-hero">
+      <p class="eyebrow">Enterprise onboarding</p>
+      <h1 class="display-title">Create a secure user identity for role-based platform access.</h1>
+      <p class="display-copy">Standard user onboarding flows directly into Obsidian Auth’s protected authentication system, while admin and manager provisioning remains under administrative control.</p>
+      <ul class="feature-list">
+        <li>Password strength rules are enforced before the account is created</li>
+        <li>Registration connects directly to the existing MongoDB-backed identity platform</li>
+        <li>New users continue through the same secure sign-in and role validation flow</li>
+      </ul>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-panel__header">
+        <p class="eyebrow">New user</p>
+        <h2 class="auth-panel__title">Register</h2>
+        <p class="auth-panel__copy">Create a standard user account, choose your starting storage plan, and continue through the secure device-aware sign-in flow.</p>
+      </div>
+      <form class="form-grid" id="register-form">
+        <label class="field field--full">
+          <span>Full name</span>
+          <input type="text" name="name" required />
+        </label>
+        <label class="field field--full">
+          <span>Email</span>
+          <input type="email" name="email" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" required />
+        </label>
+        <label class="field">
+          <span>Confirm password</span>
+          <input type="password" name="confirmPassword" required />
+        </label>
+        <div class="field field--full">
+          <span class="field__label">Choose your plan</span>
+          <div class="pricing-toggle" id="register-billing-toggle">
+            <button class="is-active" type="button" data-billing-cycle="monthly">Monthly</button>
+            <button type="button" data-billing-cycle="yearly">Yearly</button>
+          </div>
+          <div class="plan-grid plan-grid--compact" id="register-plan-grid"></div>
+          <p class="auth-status" id="register-plan-summary">Free User Plan includes 5 GB storage.</p>
+          <input type="hidden" name="planCode" value="free-user" />
+          <input type="hidden" name="billingCycle" value="free" />
+        </div>
+        <div class="field field--full">
+          <button class="btn" type="submit">Create account</button>
+        </div>
+      </form>
+      <div class="auth-links">
+        <a href="/index.html">Back to sign in</a>
+        <a href="/forgot-password.html">Need a reset link?</a>
+      </div>
+    </section>
+  </div>
+  <div class="toast-stack" id="toast-stack"></div>
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
